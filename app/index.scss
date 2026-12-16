@@ -1,1 +1,11 @@
-@import './styles/global';
+@use "./styles/global" as *;
+
+h1 {
+    color: $primary-color;
+    text-align: center;
+}
+
+#no-data-message,
+#error-message {
+    text-align: center;
+}

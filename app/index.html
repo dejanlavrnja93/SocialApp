@@ -1,13 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pregled korisnika</title>
     <link rel="stylesheet" href="index.scss">
     <script type="module" src="index.ts"></script>
 </head>
 <body>
-    
+    <nav class="navbar">
+        <a class="navbar-brand" href="./index.html">Društvena mreža</a>
+
+        <div class="navbar-links">
+            <a href="./index.html">Pregled korisnika</a>
+        </div>
+    </nav>
+
+    <h1>Pregled korisnika</h1>
+
+    <p id="no-data-message" class="hidden">
+        Nema podataka za prikaz.
+    </p>
+
+    <p id="error-message" class="hidden">
+        Nije moguće učitati korisnike.
+    </p>
+
+    <div id="table-details">
+        <table id="users-table">
+            <thead>
+                <tr>
+                    <th>Korisničko ime</th>
+                    <th>Ime</th>
+                    <th>Prezime</th>
+                    <th>Datum rođenja</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
 </body>
 </html>
