@@ -3,6 +3,7 @@ export class User {
         public korisnickoIme: string,
         public ime: string,
         public prezime: string,
-        public datumRodjenja: string
+        public datumRodjenja: string,
+        public id? : number
     ) {}
 }
