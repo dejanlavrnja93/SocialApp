@@ -101,4 +101,19 @@ export class UserService {
             );
         }
     }
+
+    async deleteUser(id: number): Promise<void> {
+        const response = await fetch(
+            `${this.apiUrl}/${encodeURIComponent(id)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `Greška pri brisanju korisnika: ${response.status}`
+            );
+        }
+    }
 }

@@ -13,3 +13,6 @@ h1 {
     display: block;
     margin: 0 auto;
 }
+#users-table td:last-child button + button {
+    margin-left: 30px;
+}

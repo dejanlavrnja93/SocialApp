@@ -53,6 +53,7 @@ async function showUsers(): Promise<void> {
             }
             const actionCell = document.createElement("td");
             const editButton = document.createElement("button");
+            const deleteButton = document.createElement("button");
 
             editButton.type = "button";
             editButton.textContent = "Izmeni";
@@ -64,8 +65,42 @@ async function showUsers(): Promise<void> {
                 window.location.href =
                 `./usersForm/usersForm.html?id=${encodeURIComponent(user.id)}`;
             });
+            deleteButton.type = "button";
+            deleteButton.textContent = "Obriši";
+
+            deleteButton.addEventListener("click", async () => {
+                if(user.id === undefined) {
+                    return;
+                }
+
+                deleteButton.disabled = true;
+
+
+                try {
+                    await userService.deleteUser(user.id);
+                    row.remove();
+
+                    if(tableBody && table && noDataMessage) {
+                        if(tableBody.children.length === 0) {
+                            table.classList.add("hidden");
+                            noDataMessage.classList.remove("hidden");
+                        }
+                    }
+                } catch (error:unknown) {
+                    console.error(error);
+
+                    if(errorMessage) {
+                        errorMessage.textContent = error instanceof Error
+                        ? error.message : "Došlo je do greške prilikom brisanja korisnika";
+                        errorMessage.classList.remove("hidden");
+                    }
+
+                    deleteButton.disabled = false;
+                }
+            });
 
             actionCell.appendChild(editButton);
+            actionCell.appendChild(deleteButton);
             row.appendChild(actionCell);
 
             tableBody.appendChild(row);
